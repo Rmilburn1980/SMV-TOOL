@@ -2067,8 +2067,268 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 </script>
+<style id="smvHub">
+  html{background:#070a1a}
+  .hubtop{position:relative;z-index:30;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 18px;background:#0b0e24;border-bottom:1px solid #343a7a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#f2f1ff}
+  .hubtop nav.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+  .hubtop .hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;color:#64B5F6;text-decoration:none;font-weight:600;font-size:14px}
+  .hubtop .hub:hover{border-color:#64B5F6;color:#90CAF9}
+  .filemenu{position:relative}
+  .filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;background:#12143a;color:#f2f1ff;font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+  .filemenu>summary::-webkit-details-marker{display:none}
+  .filemenu>summary::after{content:"\25BE";font-size:12px}
+  .filemenu[open]>summary::after{content:"\25B4"}
+  .filemenu>summary:hover{border-color:#64B5F6}
+  .fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:#12143a;border:1px solid #454b92;border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+  .fm-pop .fh{margin:0;color:#bcbbdc;font-size:13px;line-height:1.45}
+  .fm-pop hr{border:0;border-top:1px solid #343a7a;margin:2px 0;width:100%}
+  .fm-btn{min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;background:transparent;color:#f2f1ff;font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer}
+  .fm-pop>.fm-btn{text-align:left;width:100%}
+  .fm-btn:hover{border-color:#64B5F6}
+  .fm-btn.pri{background:#1D4E89;border-color:#2E75B6}
+  .fm-btn.pri:hover{background:#2E75B6}
+  .fm-btn.danger{color:#F0997B;border-color:#7a3b46}
+  .fm-btn.danger:hover{border-color:#EF4444}
+  .fm-pop .msg{font-size:14px}.fm-pop .msg p{margin:4px 0 8px;color:#f2f1ff;line-height:1.45}.fm-pop .msg .err{color:#ff9b9b;font-weight:600}
+  .fm-pop .msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .fm-pop .msg:empty{display:none}
+  #undoBar:empty{display:none}
+  #undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid #64B5F6;border-radius:12px;background:#12143a;color:#f2f1ff;box-shadow:0 12px 32px rgba(0,0,0,.6);font:15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+  #undoBar span{flex:1 1 220px;max-width:560px}
+  #rmLogBox{color:#dcdbf2;background:#12143a;border-color:#454b92!important}
+  #rmLogBox summary{color:#f2f1ff}
+  :focus-visible{outline:3px solid #ffd27a!important;outline-offset:2px}
+  /* readable controls and 44px targets inside the tool */
+  [role=main] button{min-height:44px;min-width:44px}
+  [role=main] input:not([type=range]):not([type=checkbox]):not([type=radio]),[role=main] select{min-height:44px}
+  [role=main] button[style*=" 9px "],[role=main] button[style*=" 10px "]{font-size:12px!important}
+  [role=main] [style*="font: 400 9px"],[role=main] [style*="font: 500 9px"],[role=main] [style*="font: 600 9px"]{font-size:11px!important}
+  /* element breakdown */
+  .eltrow>button{width:44px!important;height:44px!important}
+  .eltrow .rat{display:block;min-width:0}
+  @media (max-width:700px){.eltrow .rat input{text-align:left!important}}
+  .trkrow>button{width:44px!important;height:44px!important}
+  @media (max-width:700px){
+    .hubtop{padding:10px 12px}
+    .filemenu{position:static}
+    .fm-pop{left:12px;right:auto}
+    .eltwrap{overflow:visible!important}
+    .eltin{min-width:0!important}
+    .elthead{display:none!important}
+    .eltrow{grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px!important;grid-template-areas:"num name name name name rm" "n mean mean bt bt bt" "rat rat rat smv smv smv";gap:8px 8px!important;padding:12px 0!important;align-items:end!important}
+    .eltrow>:nth-child(1){grid-area:num}
+    .eltrow>:nth-child(2){grid-area:name;align-self:center}
+    .eltrow>:nth-child(3){grid-area:n}
+    .eltrow>:nth-child(4){grid-area:mean}
+    .eltrow>:nth-child(5){grid-area:rat}
+    .eltrow>:nth-child(6){grid-area:bt}
+    .eltrow>:nth-child(7){grid-area:smv}
+    .eltrow>:nth-child(8){grid-area:rm}
+    .eltrow>span{text-align:left!important}
+    .eltrow>span:not(.rat)::before,.eltrow>.rat::before{display:block;margin-bottom:2px;font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bcbbdc}
+    .eltrow>:nth-child(3)::before{content:"n"}
+    .eltrow>:nth-child(4)::before{content:"Mean"}
+    .eltrow>.rat::before{content:"Rating"}
+    .eltrow>:nth-child(6)::before{content:"Basic"}
+    .eltrow>:nth-child(7)::before{content:"SMV (min)";color:#64B5F6}
+    .eltrow>:nth-child(3),.eltrow>:nth-child(4),.eltrow>:nth-child(6){font-size:14px!important}
+    .eltrow>:nth-child(7){font-size:20px!important;font-weight:600!important}
+    .elttot{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 14px!important;padding:14px 0 0!important}
+    .elttot>span:empty{display:none}
+    .elttot>:nth-child(2){flex:1 0 100%}
+    .elttot>:nth-child(7){order:1;font-size:28px!important;font-weight:600!important;text-align:left!important}
+    .elttot>:nth-child(6){order:2;font-size:14px!important;text-align:left!important}
+    .elttot>:nth-child(6)::before{content:"Basic "}
+    .apphead{position:relative!important}
+    [role=main] [style*="minmax(330px"],[role=main] [style*="minmax(320px"],[role=main] [style*="minmax(310px"],[role=main] [style*="minmax(260px"],[role=main] [style*="minmax(200px"]{grid-template-columns:minmax(0,1fr)!important}
+    .sumin{min-width:0!important}
+    .sumhead{display:none!important}
+    .sumrow{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-areas:"name name name smv" "n mean rat bt";gap:6px 8px!important;padding:12px 0!important}
+    .sumrow>:nth-child(1){grid-area:name}
+    .sumrow>:nth-child(2){grid-area:n}
+    .sumrow>:nth-child(3){grid-area:mean}
+    .sumrow>:nth-child(4){grid-area:rat}
+    .sumrow>:nth-child(5){grid-area:bt}
+    .sumrow>:nth-child(6){grid-area:smv;font-size:17px!important;font-weight:600}
+    .sumrow>span:not(:first-child){text-align:left!important}
+    .sumrow>span:not(:first-child)::before{display:block;margin-bottom:2px;font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bcbbdc}
+    .sumrow>:nth-child(2)::before{content:"n"}
+    .sumrow>:nth-child(3)::before{content:"Mean"}
+    .sumrow>:nth-child(4)::before{content:"Rating"}
+    .sumrow>:nth-child(5)::before{content:"Basic"}
+    .sumrow>:nth-child(6)::before{content:"SMV (min)";color:#64B5F6}
+    .sumtot{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 14px!important}
+    .sumtot>span:empty{display:none}
+    .sumtot>:nth-child(1){flex:1 0 100%}
+    .sumtot>:nth-child(6){order:1;font-size:26px!important;font-weight:600!important}
+    .sumtot>:nth-child(5){order:2}
+    .sumtot>:nth-child(5)::before{content:"Basic "}
+    .eltwrap,.sumwrap{overflow:visible!important}
+  }
+  @media (max-width:520px){[role=main] [style*="grid-template-columns: 170px 1fr"]{grid-template-columns:minmax(0,1fr)!important;row-gap:4px!important}}
+  @media (max-width:430px){
+    .hubtop .lg{display:none}
+    [role=main] [style*="max-width: 1240px; margin: 0px auto; padding: 18px"]{padding:12px!important}
+    [role=main] [style*="border-radius: 12px; padding: 18px"]{padding:14px!important}
+    .trkhead,.trkrow{grid-template-columns:minmax(0,1fr) 48px 44px 60px 44px!important;gap:6px!important}
+  }
+  @media print{.hubtop,#undoBar{display:none!important}}
+</style>
 </head>
-<body><nav aria-label="Portfolio" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 20px;background:#11192B;border-bottom:1px solid #2A3A52;font-size:14px;font-weight:600;"><a href="https://rmilburn1980.github.io/" style="color:#00D9C0;text-decoration:none;">&larr; Back to portfolio hub</a><a href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html" style="color:#00D9C0;text-decoration:none;">SQCDP production board &rarr;</a></nav>
+<body><header class="hubtop">
+  <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav>
+  <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+    <div class="fm-pop">
+      <p class="fh">Your study and operator logs are saved only in this browser on this device. Save a backup file to keep a copy you can move or restore.</p>
+      <button class="fm-btn" id="fmBackup" type="button">Save a backup (JSON)</button>
+      <button class="fm-btn" id="fmLoad" type="button">Load a backup</button>
+      <button class="fm-btn" id="fmCsvStudy" type="button">Export the study (CSV)</button>
+      <button class="fm-btn" id="fmCsvOps" type="button">Export the operator log (CSV)</button>
+      <hr>
+      <button class="fm-btn" id="fmExample" type="button">Load the example</button>
+      <button class="fm-btn danger" id="fmClear" type="button">Clear the study and logs</button>
+      <input type="file" id="fmFile" accept="application/json,.json" hidden>
+      <div class="msg" id="fMsg" role="status"></div>
+    </div>
+  </details>
+</header>
+<div id="undoBar" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var fm = document.getElementById("fileMenu"), barFn = null;
+  function app(){ return window.smvApp || null; }
+  function today(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function hideBar(){ barFn = null; document.getElementById("undoBar").innerHTML = ""; }
+  function showBar(text, label, fn){
+    var u = document.getElementById("undoBar"); barFn = fn || null; u.innerHTML = "";
+    var sp = document.createElement("span"); sp.textContent = text; u.appendChild(sp);
+    var first = null;
+    if(label && fn){
+      first = document.createElement("button"); first.type = "button"; first.className = "fm-btn"; first.textContent = label;
+      first.onclick = function(){ var g = barFn; hideBar(); if(g) g(); };
+      u.appendChild(first);
+    }
+    var x = document.createElement("button"); x.type = "button"; x.className = "fm-btn"; x.textContent = "Dismiss"; x.onclick = hideBar;
+    u.appendChild(x);
+    (first || x).focus({ preventScroll: true });
+  }
+  function fsay(t, err){
+    var m = document.getElementById("fMsg"); m.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = t;
+    if(err){ p.className = "err"; p.setAttribute("role", "alert"); }
+    m.appendChild(p); fm.open = true;
+  }
+  function askInMenu(text, okLabel, fn, back){
+    var m = document.getElementById("fMsg"); m.innerHTML = ""; fm.open = true;
+    var p = document.createElement("p"); p.textContent = text;
+    var w = document.createElement("div"); w.className = "btns";
+    var ok = document.createElement("button"); ok.type = "button"; ok.className = "fm-btn pri"; ok.textContent = okLabel;
+    ok.onclick = function(){ m.innerHTML = ""; fn(); };
+    var no = document.createElement("button"); no.type = "button"; no.className = "fm-btn"; no.textContent = "Cancel";
+    no.onclick = function(){ m.innerHTML = ""; if(back) back.focus(); };
+    w.appendChild(ok); w.appendChild(no); m.appendChild(p); m.appendChild(w);
+    fm.scrollIntoView({ block: "nearest" }); ok.focus({ preventScroll: true });
+  }
+  function backup(){
+    var data = { app: "smv-tool", version: 1, saved: new Date().toISOString(), study: app().snap() };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = "smv-study-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+  }
+  function restore(before){ return function(){ app().setState(before); }; }
+  function ready(){ if(app()) return true; fsay("The tool is still loading. Try again in a moment."); return false; }
+  var MINE = "This replaces your study and operator logs on this device. A backup of them downloads first.";
+
+  function loadExample(){
+    var a = app(); if(!a) return;
+    if(a.state.exampleOn && !a.hasOwnWork()){ fsay("The example is already showing."); return; }
+    function go(){
+      var mine = a.hasOwnWork(), before = a.snap();
+      if(mine) backup();
+      fm.open = false; hideBar();
+      a.setState(a.examplePatch());
+      showBar(mine ? "Example loaded. Your own study downloaded as a backup first." : "Example loaded.", "Undo", restore(before));
+    }
+    if(a.hasOwnWork()) askInMenu("This replaces your study and operator logs on this device with the example. A backup of them downloads first.", "Load the example", go, document.getElementById("fmExample"));
+    else go();
+  }
+  function clearAll(){
+    var a = app(); if(!a) return;
+    var mine = a.hasOwnWork();
+    if(!mine && !a.state.exampleOn){ fsay("There is nothing to clear."); return; }
+    var text = mine ? "This removes your study and operator logs from this device. A backup of them downloads first." : "This removes the example study and operator logs.";
+    askInMenu(text, "Clear all", function(){
+      var before = a.snap();
+      if(mine) backup();
+      fm.open = false; hideBar();
+      a.setState(a.blankPatch());
+      showBar(mine ? "Study and logs cleared. A backup downloaded first." : "Example cleared.", "Undo", restore(before));
+    }, document.getElementById("fmClear"));
+  }
+  window.smvMenu = {
+    bar: function(text, label, fn){ showBar(text, label, fn); },
+    example: loadExample,
+    clear: clearAll
+  };
+
+  fm.addEventListener("toggle", function(){ if(!fm.open) document.getElementById("fMsg").innerHTML = ""; });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && fm.open){ fm.open = false; fm.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", function(e){
+    if(!e.isTrusted || !e.target.isConnected) return;
+    if(fm.open && !fm.contains(e.target)) fm.open = false;
+  }, true);
+
+  document.getElementById("fmBackup").addEventListener("click", function(){
+    if(!ready()) return;
+    var a = app();
+    if(!a.hasOwnWork()){ fsay(a.state.exampleOn ? "Only the example is showing, and the example does not need a backup. Start a study of your own first." : "There is nothing to back up yet."); return; }
+    backup(); fsay("Backup downloaded. Keep it somewhere safe: Load a backup puts it back.");
+  });
+  document.getElementById("fmCsvStudy").addEventListener("click", function(){
+    if(!ready()) return;
+    if(app()._csvS){ app()._csvS(); fsay("The study downloaded as a CSV file. Keep the JSON backup too: only the backup can be loaded back."); }
+  });
+  document.getElementById("fmCsvOps").addEventListener("click", function(){
+    if(!ready()) return;
+    var ops = app().state.ops || [];
+    if(!ops.some(function(o){ return (o.log || []).length; })){ fsay("No shifts are logged yet. Log shifts on the Track tab first."); return; }
+    if(app()._csvO){ app()._csvO(); fsay("The operator log downloaded as a CSV file."); }
+  });
+  document.getElementById("fmLoad").addEventListener("click", function(){ if(ready()) document.getElementById("fmFile").click(); });
+  document.getElementById("fmFile").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; e.target.value = "";
+    if(!f) return;
+    var rd = new FileReader();
+    rd.addEventListener("load", function(){
+      var data;
+      try { data = JSON.parse(rd.result); } catch(err){ fsay("That file could not be read. Choose a backup saved from this tool (a .json file).", true); return; }
+      var st = data && data.study;
+      var ok = data && data.app === "smv-tool" && st && typeof st === "object" && Array.isArray(st.els) && st.els.length > 0 &&
+        st.els.every(function(x){ return x && Array.isArray(x.rd); }) &&
+        (st.ops === undefined || (Array.isArray(st.ops) && st.ops.every(function(o){ return o && Array.isArray(o.log); })));
+      if(!ok){ fsay("That file is not an SMV study backup. Choose a backup saved from this tool.", true); return; }
+      var a = app(), patch = {};
+      a.PERSIST.forEach(function(k){ if(st[k] !== undefined) patch[k] = st[k]; });
+      patch.exampleOn = false; patch.saved = true;
+      function go(){
+        var mine = a.hasOwnWork(), before = a.snap();
+        if(mine) backup();
+        fm.open = false; hideBar();
+        a.setState(Object.assign(a.blankPatch(), patch));
+        showBar("Backup loaded." + (mine ? " Your previous study downloaded as a backup first." : ""), "Undo", restore(before));
+      }
+      if(a.hasOwnWork()) askInMenu(MINE, "Load and replace", go, document.getElementById("fmLoad"));
+      else go();
+    });
+    rd.readAsText(f);
+  });
+  document.getElementById("fmExample").addEventListener("click", function(){ if(ready()) loadExample(); });
+  document.getElementById("fmClear").addEventListener("click", function(){ if(ready()) clearAll(); });
+})();
+</script>
 <x-dc>
 <helmet>
 <style>
@@ -2088,7 +2348,7 @@
 </helmet>
 <div role="main" style="min-height:100vh;background:#070a1a;color:#f2f1ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:64px">
 
-  <div style="border-bottom:1px solid #343a7a;background:#12143a;position:sticky;top:0;z-index:5">
+  <div class="apphead" style="border-bottom:1px solid #343a7a;background:#12143a;position:sticky;top:0;z-index:5">
     <div style="max-width:1240px;margin:0 auto;padding:14px 18px 0">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px">
         <div>
@@ -2105,8 +2365,6 @@
           </div>
           <div style="display:flex;gap:10px;align-items:center;padding-bottom:5px">
             <span style="display:flex;gap:7px;align-items:center;font:500 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:{{ saveCol }}"><span style="width:6px;height:6px;background:{{ saveDot }};display:block;border-radius:50%"></span>{{ saveTxt }}</span>
-            <button onClick="{{ loadExample }}" style="padding:4px 8px;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em" style-hover="border-color:#64B5F6;color:#f2f1ff">EXAMPLE</button>
-            <button onClick="{{ clearSaved }}" style="padding:4px 8px;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em" style-hover="border-color:#EF4444;color:#F0997B">CLEAR</button>
           </div>
         </div>
       </div>
@@ -2244,7 +2502,7 @@
         <div style="background:#12143a;border:1px solid #343a7a;border-radius:12px;padding:20px">
           <div style="font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#34D399;margin-bottom:12px">Your data</div>
           <p style="font-size:13px;line-height:1.65;color:#dcdbf2;margin:0;text-wrap:pretty">Everything you enter is saved in this browser as you type, and is still there when you come back. Nothing is sent anywhere.</p>
-          <p style="font-size:13px;line-height:1.65;color:#dcdbf2;margin:0;text-wrap:pretty;margin-top:12px">The header carries three controls: the rating scale your plant uses, EXAMPLE to load a complete worked study for reference, and CLEAR to wipe everything and start fresh. Study data and operator logs both export as CSV.</p>
+          <p style="font-size:13px;line-height:1.65;color:#dcdbf2;margin:0;text-wrap:pretty;margin-top:12px">The header carries the rating scale your plant uses. The File and data menu at the top of the page saves a backup of your study, loads one back, loads the worked example and clears everything. Before it replaces your own study it downloads a backup, and each change has an Undo. Study data and operator logs both export as CSV.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
             <button onClick="{{ goObs }}" style="padding:9px 14px;background:#1D4E89;border:1px solid #2E75B6;color:#f2f1ff;cursor:pointer;font:600 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#2E75B6">Start a study</button>
             <button onClick="{{ loadExample }}" style="padding:9px 14px;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:600 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="border-color:#F59E0B;color:#f2f1ff">Load the example</button>
@@ -2270,18 +2528,18 @@
           </div>
 
           <sc-if value="{{ sumEmpty }}">
-            <p style="font-size:13px;line-height:1.6;color:#bcbbdc;margin:0;border-top:1px solid #343a7a;padding-top:16px">No readings yet. Run a study to fill this sheet, or load the example from the header.</p>
+            <p style="font-size:13px;line-height:1.6;color:#bcbbdc;margin:0;border-top:1px solid #343a7a;padding-top:16px">No readings yet. Run a study to fill this sheet, or load the example from the File and data menu.</p>
           </sc-if>
 
           <sc-if value="{{ sumHasData }}">
             <div style="border-top:1px solid #343a7a;padding-top:16px">
-              <div tabindex="0" role="region" aria-label="Table, scrolls sideways" style="overflow-x:auto">
-                <div style="min-width:520px">
-                  <div style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding-bottom:7px;border-bottom:1px solid #343a7a;font:400 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
+              <div class="sumwrap" tabindex="0" role="region" aria-label="Summary table" style="overflow-x:auto">
+                <div class="sumin" style="min-width:520px">
+                  <div class="sumhead" style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding-bottom:7px;border-bottom:1px solid #343a7a;font:400 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
                     <span>ELEMENT</span><span style="text-align:right">n</span><span style="text-align:right">MEAN</span><span style="text-align:right">RATING</span><span style="text-align:right">BASIC</span><span style="text-align:right">SMV</span>
                   </div>
                   <sc-for list="{{ els }}" as="e" hint-placeholder-count="3">
-                    <div style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding:8px 0;border-bottom:1px solid #343a7a;align-items:baseline">
+                    <div class="sumrow" style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding:8px 0;border-bottom:1px solid #343a7a;align-items:baseline">
                       <span style="font-size:13px;color:#f2f1ff">{{ e.nameTxt }}</span>
                       <span style="text-align:right;font-size:12px;color:{{ e.nCol }}">{{ e.n }}</span>
                       <span style="text-align:right;font-size:12px;color:#dcdbf2">{{ e.mean }}</span>
@@ -2290,7 +2548,7 @@
                       <span style="text-align:right;font-size:13px;color:#64B5F6">{{ e.smv }}</span>
                     </div>
                   </sc-for>
-                  <div style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding-top:11px;align-items:baseline">
+                  <div class="sumtot" style="display:grid;grid-template-columns:1.8fr 44px 84px 64px 84px 104px;gap:8px;padding-top:11px;align-items:baseline">
                     <span style="font:500 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bcbbdc">Product total</span>
                     <span></span><span></span><span></span>
                     <span style="text-align:right;font-size:12px;color:#bcbbdc">{{ prodBtTxt }}</span>
@@ -2404,24 +2662,24 @@
                 <div style="font:400 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">RATING BASE {{ scaleTxt }} · ALLOWANCE {{ allowTxt }}</div>
               </div>
 
-              <div tabindex="0" role="region" aria-label="Table, scrolls sideways" style="overflow-x:auto">
-                <div style="min-width:640px">
-                  <div style="display:grid;grid-template-columns:26px 1.6fr 52px 82px 62px 82px 112px 30px;gap:8px;padding:0 0 7px;border-bottom:1px solid #343a7a;font:400 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
+              <div class="eltwrap" tabindex="0" role="region" aria-label="Element breakdown" style="overflow-x:auto">
+                <div class="eltin" style="min-width:680px">
+                  <div class="elthead" style="display:grid;grid-template-columns:44px 1.6fr 52px 82px 62px 82px 112px 44px;gap:8px;padding:0 0 7px;border-bottom:1px solid #343a7a;font:400 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
                     <span></span><span>ELEMENT</span><span style="text-align:right">n</span><span style="text-align:right">MEAN</span><span style="text-align:right">RATING</span><span style="text-align:right">BASIC</span><span style="text-align:right">SMV</span><span></span>
                   </div>
                   <sc-for list="{{ els }}" as="e" hint-placeholder-count="3">
-                    <div style="display:grid;grid-template-columns:26px 1.6fr 52px 82px 62px 82px 112px 30px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #343a7a;background:{{ e.rowBg }}">
-                      <button onClick="{{ e.select }}" style="width:20px;height:20px;padding:0;background:{{ e.dotBg }};border:1px solid {{ e.dotBd }};cursor:pointer;font:500 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:{{ e.dotC }}">{{ e.num }}</button>
+                    <div class="eltrow" style="display:grid;grid-template-columns:44px 1.6fr 52px 82px 62px 82px 112px 44px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #343a7a;background:{{ e.rowBg }}">
+                      <button onClick="{{ e.select }}" aria-label="Show readings for element {{ e.num }}" style="width:44px;height:44px;padding:0;background:{{ e.dotBg }};border:1px solid {{ e.dotBd }};cursor:pointer;font:500 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:{{ e.dotC }}">{{ e.num }}</button>
                       <input aria-label="Element {{ e.num }} name" type="text" value="{{ e.name }}" placeholder="Element name" onChange="{{ e.onName }}" style="width:100%;background:transparent;border:none;border-bottom:1px solid #343a7a;color:#f2f1ff;font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding:4px 2px;outline:none" style-focus="border-bottom-color:#64B5F6">
                       <span style="text-align:right;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:{{ e.nCol }}">{{ e.n }}</span>
                       <span style="text-align:right;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#dcdbf2">{{ e.mean }}</span>
-                      <input aria-label="Element {{ e.num }} rating" type="number" value="{{ e.r }}" onChange="{{ e.onR }}" style="width:100%;background:#070a1a;border:1px solid #454b92;color:#f2f1ff;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding:4px 6px;outline:none;border-radius:8px;text-align:right" style-focus="border-color:#64B5F6">
+                      <span class="rat"><input aria-label="Element {{ e.num }} rating" type="number" value="{{ e.r }}" onChange="{{ e.onR }}" style="width:100%;background:#070a1a;border:1px solid #454b92;color:#f2f1ff;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding:4px 6px;outline:none;border-radius:8px;text-align:right" style-focus="border-color:#64B5F6"></span>
                       <span style="text-align:right;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#dcdbf2">{{ e.bt }}</span>
                       <span style="text-align:right;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#64B5F6">{{ e.smv }}</span>
-                      <button onClick="{{ e.remove }}" style="width:22px;height:22px;padding:0;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" style-hover="border-color:#EF4444;color:#F0997B">×</button>
+                      <button onClick="{{ e.remove }}" aria-label="Remove element {{ e.num }}" style="width:44px;height:44px;padding:0;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" style-hover="border-color:#EF4444;color:#F0997B">×</button>
                     </div>
                   </sc-for>
-                  <div style="display:grid;grid-template-columns:26px 1.6fr 52px 82px 62px 82px 112px 30px;gap:8px;align-items:baseline;padding:11px 0 0">
+                  <div class="elttot" style="display:grid;grid-template-columns:44px 1.6fr 52px 82px 62px 82px 112px 44px;gap:8px;align-items:baseline;padding:11px 0 0">
                     <span></span>
                     <span style="font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#bcbbdc">Product total</span>
                     <span></span><span></span><span></span>
@@ -2922,19 +3180,19 @@
 
           <div style="background:#12143a;border:1px solid #343a7a;border-radius:12px;padding:18px">
             <div style="font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A78BFA;margin-bottom:14px">Shift records — {{ trkName }}</div>
-            <div style="display:grid;grid-template-columns:1fr 66px 74px 74px 28px;gap:8px;padding-bottom:7px;border-bottom:1px solid #343a7a;font:400 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
+            <div class="trkhead" style="display:grid;grid-template-columns:1fr 66px 74px 74px 44px;gap:8px;padding-bottom:7px;border-bottom:1px solid #343a7a;font:400 9px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.1em;color:#bcbbdc">
               <span>DATE</span><span style="text-align:right">UNITS</span><span style="text-align:right">MIN</span><span style="text-align:right">EFF</span><span></span>
             </div>
             <sc-if value="{{ trkEmpty }}">
               <p style="font-size:12px;line-height:1.6;color:#bcbbdc;margin:12px 0 0">Nothing logged yet.</p>
             </sc-if>
             <sc-for list="{{ trkRows }}" as="r" hint-placeholder-count="6">
-              <div style="display:grid;grid-template-columns:1fr 66px 74px 74px 28px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #343a7a">
+              <div class="trkrow" style="display:grid;grid-template-columns:1fr 66px 74px 74px 44px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #343a7a">
                 <span style="font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#dcdbf2">{{ r.d }}</span>
                 <span style="text-align:right;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#bcbbdc">{{ r.u }}</span>
                 <span style="text-align:right;font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#bcbbdc">{{ r.t }}</span>
                 <span style="text-align:right;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:{{ r.c }}">{{ r.e }}</span>
-                <button onClick="{{ r.remove }}" style="width:22px;height:22px;padding:0;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" style-hover="border-color:#EF4444;color:#F0997B">×</button>
+                <button onClick="{{ r.remove }}" aria-label="Remove the shift record for {{ r.d }}" style="width:44px;height:44px;padding:0;background:transparent;border:1px solid #454b92;color:#bcbbdc;cursor:pointer;font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" style-hover="border-color:#EF4444;color:#F0997B">×</button>
               </div>
             </sc-for>
           </div>
@@ -3380,6 +3638,8 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
+    this.DEFAULTS = this.snap();
+    window.smvApp = this;
     const p = this.props || {};
     const patch = { tip: this.tips[Math.floor(Math.random() * this.tips.length)] };
     if (p.ratingScale === '75') { patch.scale = 75; patch.rating = 83; patch.cal = 75; }
@@ -3429,6 +3689,35 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() { if (this.swTimer) clearInterval(this.swTimer); }
+
+  // ---- File and data menu helpers (the menu itself sits above the tool) ----
+  snap() {
+    const o = {};
+    this.PERSIST.forEach(k => { const v = this.state[k]; if (v !== undefined) o[k] = JSON.parse(JSON.stringify(v)); });
+    return o;
+  }
+  examplePatch() {
+    return {
+      els: JSON.parse(JSON.stringify(this.EXAMPLE.els)), ops: JSON.parse(JSON.stringify(this.EXAMPLE.ops)),
+      sel: 0, selOp: 0, exampleOn: true,
+      mdProduct: 'Door panel', mdOp: 'Weld seam', mdObserver: 'Example study', mdDate: '2026-09-16'
+    };
+  }
+  blankPatch() {
+    return Object.assign(JSON.parse(JSON.stringify(this.DEFAULTS || {})), { exampleOn: false, saved: false, swRun: false });
+  }
+  hasOwnWork() {
+    const s = this.state, ex = this.examplePatch();
+    const pick = o => JSON.stringify([o.els, o.ops, o.mdProduct, o.mdOp, o.mdObserver, o.mdDate]);
+    if (s.exampleOn && pick(s) === pick(ex)) return false;
+    const els = s.els || [];
+    return els.some(e => String(e.name || '').trim() || (e.rd || []).some(v => String(v).trim() !== '')) ||
+      (s.ops || []).some(o => String(o.n || '').trim() || (o.log || []).length) ||
+      !!(s.mdProduct || s.mdOp || s.mdObserver || s.mdDate);
+  }
+  undoable(text, before) {
+    if (window.smvMenu) window.smvMenu.bar(text, 'Undo', () => this.setState(before));
+  }
 
   n(v) { const x = parseFloat(v); return isNaN(x) ? 0 : x; }
   base() { return this.state.scale === 75 ? 75 : 100; }
@@ -3667,8 +3956,10 @@ class Component extends DCLogic {
         onR: e => { const a = s.els.slice(); a[i] = Object.assign({}, a[i], { r: e.target.value }); this.setState({ els: a }); },
         remove: () => {
           if (s.els.length < 2) return;
+          const before = this.snap();
           const a = s.els.slice(); a.splice(i, 1);
           this.setState({ els: a, sel: Math.max(0, Math.min(s.sel, a.length - 1)) });
+          this.undoable((r.el.name ? 'Element "' + r.el.name + '"' : 'Element ' + (i + 1)) + ' removed.', before);
         }
       };
     });
@@ -3748,10 +4039,12 @@ class Component extends DCLogic {
     const trkRows = log.map((x, i) => ({
       d: x.d, u: String(x.u), t: String(x.t), e: x.e.toFixed(1) + '%', c: effCol(x.e),
       remove: () => {
+        const before = this.snap();
         const ops = s.ops.slice();
         const l = ops[opIdx].log.slice(); l.splice(i, 1);
         ops[opIdx] = Object.assign({}, ops[opIdx], { log: l });
         this.setState({ ops });
+        this.undoable('Shift record for ' + x.d + ' removed.', before);
       }
     })).reverse();
     const lgEffV = this.n(s.lgT) > 0 ? this.n(s.lgS) * this.n(s.lgU) / this.n(s.lgT) * 100 : 0;
@@ -3787,16 +4080,8 @@ class Component extends DCLogic {
       saveTxt: s.exampleOn ? 'EXAMPLE DATA' : s.saved ? 'RESTORED' : 'SAVING',
       saveCol: s.exampleOn ? '#FAC775' : '#bcbbdc',
       saveDot: s.exampleOn ? '#F59E0B' : '#2E9E86',
-      loadExample: () => this.setState({
-        els: JSON.parse(JSON.stringify(this.EXAMPLE.els)),
-        ops: JSON.parse(JSON.stringify(this.EXAMPLE.ops)),
-        sel: 0, selOp: 0, exampleOn: true,
-        mdProduct: 'Door panel', mdOp: 'Weld seam', mdObserver: 'Example study', mdDate: '2026-09-16'
-      }),
-      clearSaved: () => {
-        try { window.localStorage.setItem(this.SKEY, JSON.stringify({ exampleOn: false })); } catch (err) { /* noop */ }
-        window.location.reload();
-      },
+      loadExample: () => { if (window.smvMenu) window.smvMenu.example(); else this.setState(this.examplePatch()); },
+      clearSaved: () => { if (window.smvMenu) window.smvMenu.clear(); },
       goOv: () => this.setState({ tab: 'ov' }), goCalc: () => this.setState({ tab: 'calc' }),
       goObs: () => this.setState({ tab: 'obs' }), goTrk: () => this.setState({ tab: 'trk' }),
       goPrac: () => this.setState({ tab: 'prac' }),
@@ -3879,7 +4164,7 @@ class Component extends DCLogic {
         setTimeout(() => this.setState({ sent: false }), 3500);
       },
       sent: s.sent,
-      csvStudy: () => {
+      csvStudy: this._csvS = () => {
         const rows = [['element', 'rating', 'n', 'mean_min', 'basic_min', 'smv_min', 'readings']];
         ec.rows.forEach(r => rows.push([
           '"' + (r.el.name || '') + '"', r.el.r, r.t.n, r.mean.toFixed(4), r.bt.toFixed(4), r.smv.toFixed(4),
@@ -3918,6 +4203,9 @@ class Component extends DCLogic {
           outs.map(r => r.i + 1).join(', ') + ' (>2 SD from mean). Investigate before including.'
         : '',
       clearReadings: () => {
+        if (!(s.els[selIdx].rd || []).some(v => String(v).trim() !== '')) return;
+        const before = this.snap();
+        this.undoable('Readings for ' + (s.els[selIdx].name || 'element ' + (selIdx + 1)) + ' cleared.', before);
         const a = s.els.slice();
         a[selIdx] = Object.assign({}, a[selIdx], { rd: ['', '', '', '', '', '', '', '', '', ''] });
         this.setState({ els: a });
@@ -4000,7 +4288,7 @@ class Component extends DCLogic {
         this.setState({ ops, selOp: idx, logged: true, lgName: '', lgDate: '' });
         setTimeout(() => this.setState({ logged: false }), 2500);
       },
-      csvOps: () => {
+      csvOps: this._csvO = () => {
         const rows = [['operator', 'date', 'units', 'minutes', 'efficiency_pct']];
         s.ops.forEach(o => o.log.forEach(x => rows.push(['"' + o.n + '"', '"' + x.d + '"', x.u, x.t, x.e.toFixed(1)])));
         this.download('operator-log.csv', rows.map(r => r.join(',')).join('\n'));
